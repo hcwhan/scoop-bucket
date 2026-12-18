@@ -1,0 +1,57 @@
+{
+    "version": "2.0.14",
+    "description": "AI-native code editor and IDE with built-in agents, browser control and remote development",
+    "homepage": "https://baocode.dev",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "BaoCode's built-in updater cannot install into a Scoop-managed directory. In Settings -> Updates, set Update mode to Off or Check manually, and upgrade with 'scoop update baocode' instead.",
+        "User data and settings are kept in '%APPDATA%\\baocode' and are not removed by 'scoop uninstall'."
+    ],
+    "innosetup": true,
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/baocode-dev/baocode/releases/download/v2.0.14/BaoCode-2.0.14-setup.exe",
+            "hash": "ba8b1a2e1ce46cb5037aa949901f9e924cc9200a5f0ed45d4ae47f09e4a65837"
+        }
+    },
+    "bin": "baocode.exe",
+    "shortcuts": [
+        [
+            "baocode.exe",
+            "BaoCode"
+        ]
+    ],
+    "post_install": [
+        "foreach ($baocodeVendor in 'Google\\Chrome', 'Microsoft\\Edge', 'Chromium') {",
+        "    $baocodeHostKey = \"HKCU:\\Software\\$baocodeVendor\\NativeMessagingHosts\\dev.baocode.browser\"",
+        "    New-Item -Path $baocodeHostKey -Force | Out-Null",
+        "    Set-Item -Path $baocodeHostKey -Value (Join-Path $dir 'dev.baocode.browser.json')",
+        "}",
+        "$baocodeProtoKey = 'HKCU:\\Software\\Classes\\baocode'",
+        "New-Item -Path $baocodeProtoKey -Force | Out-Null",
+        "Set-Item -Path $baocodeProtoKey -Value 'URL:BaoCode'",
+        "New-ItemProperty -Path $baocodeProtoKey -Name 'URL Protocol' -Value '' -PropertyType String -Force | Out-Null",
+        "$baocodeIconKey = \"$baocodeProtoKey\\DefaultIcon\"",
+        "New-Item -Path $baocodeIconKey -Force | Out-Null",
+        "Set-Item -Path $baocodeIconKey -Value ('\"' + (Join-Path $dir 'baocode.exe') + '\",0')",
+        "$baocodeCommandKey = \"$baocodeProtoKey\\shell\\open\\command\"",
+        "New-Item -Path $baocodeCommandKey -Force | Out-Null",
+        "Set-Item -Path $baocodeCommandKey -Value ('\"' + (Join-Path $dir 'baocode.exe') + '\" --baocode-link \"%1\"')"
+    ],
+    "post_uninstall": [
+        "foreach ($baocodeVendor in 'Google\\Chrome', 'Microsoft\\Edge', 'Chromium') {",
+        "    Remove-Item -Path \"HKCU:\\Software\\$baocodeVendor\\NativeMessagingHosts\\dev.baocode.browser\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "}",
+        "Remove-Item -Path 'HKCU:\\Software\\Classes\\baocode' -Recurse -Force -ErrorAction SilentlyContinue"
+    ],
+    "checkver": {
+        "github": "https://github.com/baocode-dev/baocode"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/baocode-dev/baocode/releases/download/v$version/BaoCode-$version-setup.exe"
+            }
+        }
+    }
+}
