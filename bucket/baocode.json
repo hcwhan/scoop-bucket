@@ -5,7 +5,8 @@
     "license": "GPL-3.0-only",
     "notes": [
         "BaoCode's built-in updater cannot install into a Scoop-managed directory. In Settings -> Updates, set Update mode to Off or Check manually, and upgrade with 'scoop update baocode' instead.",
-        "User data and settings are kept in '$persist_dir\\user-data' (BAOCODE_DATA_DIR) and survive 'scoop update' and 'scoop uninstall'; use 'scoop uninstall baocode --purge' to remove them."
+        "User data and settings are kept in '$persist_dir\\user-data' (BAOCODE_DATA_DIR) and survive 'scoop update' and 'scoop uninstall'; use 'scoop uninstall baocode --purge' to remove them.",
+        "Claude Code state used by BaoCode is kept in '$persist_dir\\claude' (BAOCODE_CLAUDE_DATA_PATH) and is removed only by 'scoop uninstall baocode --purge'."
     ],
     "innosetup": true,
     "architecture": {
@@ -21,9 +22,13 @@
             "BaoCode"
         ]
     ],
-    "persist": "user-data",
+    "persist": [
+        "user-data",
+        "claude"
+    ],
     "env_set": {
-        "BAOCODE_DATA_DIR": "$persist_dir\\user-data"
+        "BAOCODE_DATA_DIR": "$persist_dir\\user-data",
+        "BAOCODE_CLAUDE_DATA_PATH": "$persist_dir\\claude"
     },
     "post_install": [
         "foreach ($baocodeVendor in 'Google\\Chrome', 'Microsoft\\Edge', 'Chromium') {",
