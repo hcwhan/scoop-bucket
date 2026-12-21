@@ -1,5 +1,5 @@
 {
-    "version": "2.0.14",
+    "version": "2.0.15",
     "description": "AI-native code editor and IDE with built-in agents, browser control and remote development",
     "homepage": "https://baocode.dev",
     "license": "GPL-3.0-only",
@@ -11,8 +11,8 @@
     "innosetup": true,
     "architecture": {
         "64bit": {
-            "url": "https://github.com/baocode-dev/baocode/releases/download/v2.0.14/BaoCode-2.0.14-setup.exe",
-            "hash": "ba8b1a2e1ce46cb5037aa949901f9e924cc9200a5f0ed45d4ae47f09e4a65837"
+            "url": "https://github.com/baocode-dev/baocode/releases/download/v2.0.15/BaoCode-2.0.15-setup.exe",
+            "hash": "1a000f556e7a928e8f1d8205bd91cc6e25ff8b2094a3aea8aca5c5b2808f5a3c"
         }
     },
     "bin": "baocode.exe",
